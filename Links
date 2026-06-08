@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="6º COB">
+<title>Painel 6º COB — Acesso Rápido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0f13;
+    --bg-2:#101319;
+    --surface:#171b22;
+    --surface-2:#1d222c;
+    --border:rgba(255,255,255,.07);
+    --border-strong:rgba(255,255,255,.13);
+    --text:#eef1f5;
+    --text-dim:#9099a8;
+    --text-faint:#5e6675;
+    --brand:#e8421f;
+    --brand-2:#f7a52b;
+
+    --c-destaque:#ef4444;
+    --c-recursos:#f97316;
+    --c-operacional:#3b82f6;
+    --c-prevencao:#c98a3c;
+    --c-pessoal:#a855f7;
+    --c-infra:#2dd4bf;
+
+    --radius:16px;
+    --shadow:0 8px 24px -8px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;background:#0d0f13;}
+  body{
+    font-family:'IBM Plex Sans',-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.45;
+    overflow-x:hidden;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+
+  /* ---------- HEADER ---------- */
+  .topbar{
+    position:relative;
+    padding:calc(env(safe-area-inset-top) + 26px) 20px 30px;
+    background:
+      radial-gradient(120% 90% at 80% -10%, rgba(232,66,31,.30), transparent 55%),
+      radial-gradient(100% 80% at 10% 0%, rgba(247,165,43,.16), transparent 50%),
+      linear-gradient(180deg,#15181f 0%, var(--bg) 100%);
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+  }
+  .topbar::after{
+    content:"";
+    position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);
+            mask-image:linear-gradient(180deg,#000,transparent 75%);
+    pointer-events:none;
+  }
+  .brand-row{display:flex;align-items:center;gap:14px;position:relative;z-index:1;}
+  .emblem{
+    width:54px;height:54px;flex:none;
+    display:grid;place-items:center;
+    filter:drop-shadow(0 4px 10px rgba(232,66,31,.45));
+  }
+  .titles h1{
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    font-size:27px;
+    letter-spacing:.5px;
+    line-height:1;
+    text-transform:uppercase;
+  }
+  .titles h1 .accent{color:var(--brand-2);}
+  .titles p{
+    font-size:11.5px;
+    color:var(--text-dim);
+    letter-spacing:.6px;
+    text-transform:uppercase;
+    margin-top:5px;
+  }
+  .meta-row{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:22px;position:relative;z-index:1;
+    font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--text-faint);
+  }
+  .meta-row .clock{color:var(--text-dim);font-variant-numeric:tabular-nums;font-weight:500;}
+  .meta-row .live{display:flex;align-items:center;gap:6px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
+  /* ---------- CONTROLS ---------- */
+  .controls{
+    position:sticky;top:0;z-index:20;
+    background:rgba(13,15,19,.86);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    padding:13px 16px 11px;
+  }
+  .search{position:relative;}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--text-faint);}
+  .search input{
+    width:100%;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-family:inherit;font-size:15px;
+    padding:13px 14px 13px 42px;
+    border-radius:13px;
+    transition:border-color .2s, background .2s;
+  }
+  .search input::placeholder{color:var(--text-faint);}
+  .search input:focus{outline:none;border-color:var(--brand);background:var(--surface-2);}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:11px 2px 2px;scrollbar-width:none;-ms-overflow-style:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:none;font-family:'Oswald',sans-serif;font-weight:500;
+    font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--border);
+    color:var(--text-dim);cursor:pointer;transition:all .18s;white-space:nowrap;
+  }
+  .chip:active{transform:scale(.95);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 14px -4px rgba(232,66,31,.7);}
+
+  /* ---------- CONTENT ---------- */
+  main{padding:8px 16px 40px;max-width:760px;margin:0 auto;}
+
+  .section{margin-top:26px;animation:rise .5s both;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:13px;padding-left:2px;}
+  .sec-tag{width:11px;height:11px;border-radius:3px;flex:none;}
+  .sec-head h2{
+    font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;
+    letter-spacing:1.3px;text-transform:uppercase;color:var(--text);
+  }
+  .sec-count{
+    margin-left:auto;font-size:11px;font-weight:600;color:var(--text-faint);
+    background:var(--surface);border:1px solid var(--border);
+    padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;
+  }
+
+  .grid{display:grid;gap:11px;}
+
+  .card{
+    display:flex;align-items:center;gap:14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:15px 14px;
+    text-decoration:none;color:inherit;
+    position:relative;overflow:hidden;
+    transition:transform .16s, border-color .2s, background .2s;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--accent);opacity:.85;
+  }
+  .card:active{transform:scale(.985);background:var(--surface-2);}
+  @media(hover:hover){.card:hover{border-color:var(--border-strong);transform:translateY(-2px);background:var(--surface-2);}}
+
+  .ic{
+    width:44px;height:44px;flex:none;border-radius:12px;
+    display:grid;place-items:center;
+    background:color-mix(in srgb, var(--accent) 16%, transparent);
+    border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .ic svg{width:22px;height:22px;color:var(--accent);}
+  .card-body{min-width:0;flex:1;}
+  .card-body .t{font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;letter-spacing:.3px;line-height:1.2;}
+  .card-body .s{font-size:12.5px;color:var(--text-dim);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .arrow{flex:none;width:20px;height:20px;color:var(--text-faint);transition:transform .18s, color .2s;}
+  .card:active .arrow,.card:hover .arrow{color:var(--accent);transform:translateX(3px);}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--text-faint);display:none;}
+  .empty svg{width:42px;height:42px;margin-bottom:14px;opacity:.5;}
+  .empty p{font-size:14px;}
+
+  footer{
+    text-align:center;padding:26px 20px calc(34px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--border);margin-top:10px;
+    color:var(--text-faint);font-size:11.5px;letter-spacing:.4px;
+  }
+  footer strong{color:var(--text-dim);font-weight:600;}
+  footer .sep{margin:0 7px;opacity:.4;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-row">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 3 9 12v20c0 16 13 25 23 29 10-4 23-13 23-29V12L32 3Z" fill="#171b22" stroke="#e8421f" stroke-width="2.5"/>
+        <path d="M32 16c2 5-2 7-2 12 0 3 2 5 2 5s2-2 2-5c3 3 5 6 5 11 0 6-5 11-7 11s-9-3-9-11c0-7 6-9 9-23Z" fill="#f7a52b"/>
+        <path d="M32 26c1.5 4-1 6 1 9 1 1 0 5-2 6-2 0-4-2-4-6 0-4 3-5 5-9Z" fill="#e8421f"/>
+      </svg>
+    </div>
+    <div class="titles">
+      <h1>6º <span class="accent">COB</span></h1>
+      <p>Comando Operacional de Bombeiros Militar</p>
+    </div>
+  </div>
+  <div class="meta-row">
+    <span class="clock" id="clock">—</span>
+    <span class="live"><span class="dot"></span> Painel de Acesso Rápido</span>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" id="search" placeholder="Buscar link, planilha, quadro..." autocomplete="off">
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<main>
+  <div id="content"></div>
+  <div class="empty" id="empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <p>Nenhum link encontrado.</p>
+  </div>
+</main>
+
+<footer>
+  <strong>Maj. Vinicius Reis Moreira Calçado</strong><br>
+  CBMMG <span class="sep">•</span> 6º COB <span class="sep">•</span> Poços de Caldas/MG
+</footer>
+
+<script>
+/* ---------- Ícones (Lucide-style) ---------- */
+const I = {
+  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/>',
+  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/>',
+  money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+  briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  clipboard:'<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>',
+  grid:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  pulse:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  fuel:'<path d="M3 22h12"/><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18"/><path d="M5 10h8"/><path d="M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V17a2 2 0 0 0 4 0v-7l-3-3"/>',
+  radio:'<circle cx="12" cy="12" r="2"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14M7.76 16.24a6 6 0 0 1 0-8.48M16.24 7.76a6 6 0 0 1 0 8.49M19.07 4.93a10 10 0 0 1 0 14.14"/>'
+};
+
+/* ---------- Categorias ---------- */
+const CATS = {
+  destaque:    {label:'Destaque',       color:'var(--c-destaque)'},
+  recursos:    {label:'Recursos & Transparência', color:'var(--c-recursos)'},
+  operacional: {label:'Operacional & Administrativo', color:'var(--c-operacional)'},
+  prevencao:   {label:'Prevenção & Legislação', color:'var(--c-prevencao)'},
+  pessoal:     {label:'Pessoal',        color:'var(--c-pessoal)'},
+  infra:       {label:'Infraestrutura & Comunicação', color:'var(--c-infra)'}
+};
+
+/* ---------- Links ---------- */
+const LINKS = [
+  {cat:'destaque', icon:'phone',     t:'Controle para Chamada',          s:'Registro e acompanhamento de chamadas', u:'https://bit.ly/4e49p4S'},
+
+  {cat:'recursos', icon:'pin',       t:'Postos POCs do Estado',          s:'Localização dos postos no estado', u:'https://bit.ly/4vlXV3E'},
+  {cat:'recursos', icon:'money',     t:'Captação de Recursos Alternativos', s:'Valores solicitados × repassados', u:'https://docs.google.com/spreadsheets/d/10a34JFmNKC_crdXiWIusHVfWYEUcd7uwwGT7cOMFdCA/edit?usp=sharing'},
+  {cat:'recursos', icon:'briefcase', t:'Portfólio CBMMG',                s:'Apresentação institucional', u:'https://drive.google.com/file/d/1S1I6CcKTCRfYBZcJHd6i8PPJJciBiAp7/view?usp=drivesdk'},
+  {cat:'recursos', icon:'eye',       t:'Transparência nas Captações',    s:'Prestação de contas das captações', u:'https://bit.ly/46NcCjl'},
+
+  {cat:'operacional', icon:'clipboard', t:'Quadro Resumo — Kit Guarany',  s:'Conjunto de combate a incêndio acoplável a veículo', u:'https://docs.google.com/forms/d/1b3JLtL3Kdxl8WuXArgon2i2aBQ95og6RG8UlrWySJlM/edit#responses'},
+  {cat:'operacional', icon:'grid',      t:'Planilha dos AVCBs',           s:'Unidades do 6º COB', u:'https://drive.google.com/file/d/14qW_GX-DCgtjl64sDSLDNNUl6bK-wlK_/view?usp=sharing'},
+  {cat:'operacional', icon:'trend',     t:'Evolução — Brigadas Municipais', s:'Quadro de evolução de tratativas', u:'https://bit.ly/brigadasmunicipais'},
+  {cat:'operacional', icon:'pulse',     t:'Suporte Básico de Vida',       s:'Quadro resumo SBV', u:'https://drive.google.com/file/d/1IfeD4LKCH05sczQtYn4bh4s5BBHUikr0/view?usp=sharing'},
+  {cat:'operacional', icon:'calendar',  t:'Escalas — 6º COB',             s:'Escalas de serviço', u:'https://shorturl.at/ivIPQ'},
+  {cat:'operacional', icon:'layers',    t:'Instalação de Brigadas e Frações', s:'Controle de instalação', u:'https://bit.ly/instalacaodefracoesebrigadas'},
+  {cat:'operacional', icon:'book',      t:'Doutrina Operacional — BM3',   s:'Biblioteca de doutrina operacional', u:'https://drive.google.com/drive/folders/1VWGi5rgN8g9rOrjgnpR9MjCaTw68K1Zg'},
+
+  {cat:'prevencao', icon:'shield', t:'Cartilhas de Dicas Preventivas', s:'Material preventivo do CBMMG', u:'https://bit.ly/dicaspreventivas'},
+  {cat:'prevencao', icon:'book',   t:'Legislação — BM5',              s:'Biblioteca de legislação', u:'https://drive.google.com/drive/folders/1icKUauAvWcN7bdVQH0TFUrE5zeAIE6V9'},
+
+  {cat:'pessoal', icon:'users', t:'Baliza Efetivo — 6º COB', s:'Quadro de efetivo / baliza', u:'https://shorturl.at/mBY28'},
+
+  {cat:'infra', icon:'fuel',  t:'Postos de Combustível Orgânicos', s:'Abastecimento orgânico', u:'https://bit.ly/4x1aZwJ'},
+  {cat:'infra', icon:'phone', t:'Salas de Operações',              s:'Contatos das salas de operações', u:'https://bit.ly/45DL81g'},
+  {cat:'infra', icon:'radio', t:'Sistema de Comunicação DMR Tier III', s:'Controle & monitoramento da implantação', u:'https://app.smartsheet.com/b/publish?EQBCT=d774f134f87b49f2a2545cad0f5fc5cf'}
+];
+
+/* ---------- Estado / render ---------- */
+let activeCat = 'todos';
+let query = '';
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+const chipsEl = document.getElementById('chips');
+const contentEl = document.getElementById('content');
+const emptyEl = document.getElementById('empty');
+
+function buildChips(){
+  const all = [['todos','Todos'], ...Object.entries(CATS).map(([k,v])=>[k,v.label.split(' & ')[0]])];
+  chipsEl.innerHTML = all.map(([k,lbl])=>
+    `<button class="chip${k===activeCat?' active':''}" data-cat="${k}">${lbl}</button>`).join('');
+  chipsEl.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;buildChips();render();});
+}
+
+function render(){
+  const q = norm(query.trim());
+  let html='', total=0;
+  for(const [key,cat] of Object.entries(CATS)){
+    if(activeCat!=='todos' && activeCat!==key) continue;
+    const items = LINKS.filter(l=>l.cat===key && (!q || norm(l.t+' '+l.s).includes(q)));
+    if(!items.length) continue;
+    total += items.length;
+    html += `<section class="section" style="--accent:${cat.color}">
+      <div class="sec-head"><span class="sec-tag" style="background:${cat.color}"></span>
+        <h2>${cat.label}</h2><span class="sec-count">${items.length}</span></div>
+      <div class="grid">${items.map(l=>cardHTML(l,cat.color)).join('')}</div></section>`;
+  }
+  contentEl.innerHTML = html;
+  emptyEl.style.display = total ? 'none' : 'block';
+}
+
+function cardHTML(l,color){
+  return `<a class="card" style="--accent:${color}" href="${l.u}" target="_blank" rel="noopener noreferrer">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[l.icon]}</svg></span>
+    <span class="card-body"><span class="t">${l.t}</span><span class="s">${l.s}</span></span>
+    ${ARROW}</a>`;
+}
+
+document.getElementById('search').addEventListener('input',e=>{query=e.target.value;render();});
+
+/* Relógio */
+function tick(){
+  const d=new Date();
+  const data=d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+  const hora=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('clock').textContent = `${data.replace('.','').toUpperCase()} · ${hora}`;
+}
+tick(); setInterval(tick,15000);
+
+buildChips();
+render();
+</script>
+</body>
+</html>
